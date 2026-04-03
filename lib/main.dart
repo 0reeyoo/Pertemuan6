@@ -1,151 +1,55 @@
 import 'package:flutter/material.dart';
-import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
+import 'dart:io';
+import 'package:flutter/services.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:flutter_pdfview/flutter_pdfview.dart';
 
 void main() {
-  runApp(const BookApp());
+  runApp(MaterialApp(
+    theme: ThemeData(primarySwatch: Colors.blue),
+    home: BookListScreen(),
+  ));
 }
 
-class Book {
-  const Book({
-    required this.title,
-    required this.author,
-    required this.description,
-    required this.pdfUrl,
-  });
+class BookListScreen extends StatelessWidget {
+  // 1. Menambahkan jumlah buku menjadi 10
+  final List<Map<String, String>> books = [
+    {'title': 'Algorithms to Live By', 'author': 'Brian Christian', 'description': 'The computer science of human decisions.', 'pdfPath': 'assets/pdf/algo.pdf'},
+    {'title': 'Beginning Programming', 'author': 'Wallace Wang', 'description': 'All-in-One Desk Reference for Dummies.', 'pdfPath': 'assets/pdf/prog.pdf'},
+    {'title': 'Streamlit for Data Science', 'author': 'Tyler Richards', 'description': 'Create interactive data apps in Python.', 'pdfPath': 'assets/pdf/streamlit.pdf'},
+    {'title': 'Clean Code', 'author': 'Robert C. Martin', 'description': 'A Handbook of Agile Software Craftsmanship.', 'pdfPath': 'assets/pdf/clean_code.pdf'},
+    {'title': 'The Pragmatic Programmer', 'author': 'Andrew Hunt', 'description': 'Your journey to mastery.', 'pdfPath': 'assets/pdf/pragmatic.pdf'},
+    {'title': 'You Don\'t Know JS', 'author': 'Kyle Simpson', 'description': 'Deep dive into JavaScript.', 'pdfPath': 'assets/pdf/js.pdf'},
+    {'title': 'Dart in Action', 'author': 'Chris Buckett', 'description': 'Master the Dart language.', 'pdfPath': 'assets/pdf/dart.pdf'},
+    {'title': 'Flutter Cookbook', 'author': 'Alberto Miola', 'description': 'Practical recipes for Flutter.', 'pdfPath': 'assets/pdf/flutter.pdf'},
+    {'title': 'Atomic Habits', 'author': 'James Clear', 'description': 'An easy way to build good habits.', 'pdfPath': 'assets/pdf/habits.pdf'},
+    {'title': 'Deep Work', 'author': 'Cal Newport', 'description': 'Rules for focused success.', 'pdfPath': 'assets/pdf/deepwork.pdf'},
+  ];
 
-  final String title;
-  final String author;
-  final String description;
-  final String pdfUrl;
-}
-
-const List<Book> books = <Book>[
-  Book(
-    title: 'Algorithms to Live By: The Computer Science of Human Decisions',
-    author: 'Brian Christian',
-    description:
-        'A practical exploration of how computer science ideas can help people '
-        'make better decisions in daily life.',
-    pdfUrl: 'https://example.com/books/algorithms-to-live-by.pdf',
-  ),
-  Book(
-    title: 'Beginning Programming All-in-One Desk Reference for Dummies',
-    author: 'Wallace Wang',
-    description:
-        'Beginning Programming All In One Desk Reference For Dummies shows you '
-        'how to decide what you want your program to do, turn your instructions '
-        'into machine language that the computer understands, use programming '
-        'best practices, explore the how and why of data structuring, and '
-        'more. You will even get a look into various applications like database '
-        'management, bioinformatics, computer security, and artificial '
-        'intelligence. Soon you will realize that wow! You are a programmer!',
-    pdfUrl: 'https://example.com/books/beginning-programming.pdf',
-  ),
-  Book(
-    title: 'Streamlit for Data Science: Create interactive data apps in Python',
-    author: 'Tyler Richards',
-    description:
-        'A hands-on guide to building interactive data science apps quickly '
-        'using Python and Streamlit.',
-    pdfUrl: 'https://example.com/books/streamlit-data-science.pdf',
-  ),
-  Book(
-    title: 'Clean Code: A Handbook of Agile Software Craftsmanship',
-    author: 'Robert C. Martin',
-    description:
-        'Classic software engineering book on writing readable, maintainable, '
-        'and reliable code.',
-    pdfUrl: 'https://example.com/books/clean-code.pdf',
-  ),
-  Book(
-    title: 'The Pragmatic Programmer: Your Journey to Mastery',
-    author: 'David Thomas, Andrew Hunt',
-    description:
-        'Timeless advice on software craftsmanship, habits, and practical '
-        'thinking for developers.',
-    pdfUrl: 'https://example.com/books/pragmatic-programmer.pdf',
-  ),
-  Book(
-    title: 'Code Complete: A Practical Handbook of Software Construction',
-    author: 'Steve McConnell',
-    description:
-        'Comprehensive guide covering software construction practices from '
-        'design to debugging.',
-    pdfUrl: 'https://example.com/books/code-complete.pdf',
-  ),
-  Book(
-    title: 'The Art of War',
-    author: 'Sun Tzu',
-    description:
-        'Ancient strategy text with lessons on planning, leadership, and '
-        'decision-making.',
-    pdfUrl: 'https://example.com/books/art-of-war.pdf',
-  ),
-  Book(
-    title: 'On War',
-    author: 'Carl von Clausewitz',
-    description:
-        'A foundational work on military strategy and theory with broad '
-        'applications to complex planning.',
-    pdfUrl: 'https://example.com/books/on-war.pdf',
-  ),
-  Book(
-    title: 'Band of Brothers',
-    author: 'Stephen E. Ambrose',
-    description:
-        'Historical narrative about Easy Company in World War II, based on '
-        'veteran accounts.',
-    pdfUrl: 'https://example.com/books/band-of-brothers.pdf',
-  ),
-  Book(
-    title: 'Ghost Fleet: A Novel of the Next World War',
-    author: 'P.W. Singer, August Cole',
-    description:
-        'A techno-thriller imagining future warfare, defense technology, and '
-        'global conflict.',
-    pdfUrl: 'https://example.com/books/ghost-fleet.pdf',
-  ),
-];
-
-class BookApp extends StatelessWidget {
-  const BookApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Book List',
-      theme: ThemeData(
-        useMaterial3: true,
-      ),
-      home: const BookListPage(),
-    );
-  }
-}
-
-class BookListPage extends StatelessWidget {
-  const BookListPage({super.key});
+  BookListScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Book List'),
-      ),
+      appBar: AppBar(title: Text('My Digital Library')),
       body: ListView.builder(
         itemCount: books.length,
-        itemBuilder: (BuildContext context, int index) {
-          final Book book = books[index];
+        itemBuilder: (context, index) {
           return ListTile(
-            contentPadding: const EdgeInsets.symmetric(
-              horizontal: 16,
-              vertical: 6,
-            ),
-            title: Text(book.title),
-            subtitle: Text(book.author),
+            leading: CircleAvatar(child: Text('${index + 1}')),
+            title: Text(books[index]['title']!),
+            subtitle: Text(books[index]['author']!),
+            trailing: Icon(Icons.arrow_forward_ios, size: 16),
             onTap: () {
-              Navigator.of(context).push(
-                MaterialPageRoute<BookDetailPage>(
-                  builder: (_) => BookDetailPage(book: book),
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => BookDetailScreen(
+                    title: books[index]['title']!,
+                    author: books[index]['author']!,
+                    description: books[index]['description']!,
+                    pdfPath: books[index]['pdfPath']!,
+                  ),
                 ),
               );
             },
@@ -156,109 +60,107 @@ class BookListPage extends StatelessWidget {
   }
 }
 
-class BookDetailPage extends StatelessWidget {
-  const BookDetailPage({super.key, required this.book});
+class BookDetailScreen extends StatelessWidget {
+  final String title, author, description, pdfPath;
 
-  final Book book;
+  const BookDetailScreen({super.key, required this.title, required this.author, required this.description, required this.pdfPath});
+
+  // Fungsi pembantu untuk menyalin file asset ke penyimpanan lokal agar bisa dibaca PDFView
+  Future<String> fromAsset(String assetPath, String filename) async {
+    final data = await rootBundle.load(assetPath);
+    final bytes = data.buffer.asUint8List();
+    final dir = await getApplicationDocumentsDirectory();
+    final file = File("${dir.path}/$filename");
+    await file.writeAsBytes(bytes, flush: true);
+    return file.path;
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          book.title,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-        ),
-      ),
+      appBar: AppBar(title: Text('Book Info')),
       body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              Text(
-                'Title: ${book.title}',
-                style: const TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold,
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(title, style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+            SizedBox(height: 8),
+            Text('By $author', style: TextStyle(fontSize: 18, fontStyle: FontStyle.italic, color: Colors.grey[700])),
+            Divider(height: 30),
+            Text('Description:', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+            SizedBox(height: 8),
+            Text(description, style: TextStyle(fontSize: 16)),
+            Spacer(),
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton(
+                    onPressed: () => Navigator.pop(context),
+                    child: Text('Back'),
+                  ),
                 ),
-              ),
-              const SizedBox(height: 12),
-              Text(
-                'Author: ${book.author}',
-                style: const TextStyle(
-                  fontSize: 22,
-                  fontStyle: FontStyle.italic,
+                SizedBox(width: 10),
+                Expanded(
+                  child: ElevatedButton(
+                    onPressed: () async {
+                      // 2. Fungsi navigasi ke halaman PDF
+                      try {
+                        final safeFileName = title
+                            .toLowerCase()
+                            .replaceAll(RegExp(r'[^a-z0-9]+'), '_')
+                            .replaceAll(RegExp(r'_+'), '_')
+                            .replaceAll(RegExp(r'^_|_$'), '');
+                        final path = await fromAsset(
+                          pdfPath,
+                          '$safeFileName.pdf',
+                        );
+                        if (!context.mounted) return;
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) =>
+                                ReadingBookFile(path: path, title: title),
+                          ),
+                        );
+                      } catch (e) {
+                        if (!context.mounted) return;
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(content: Text('Could not open PDF: $e')),
+                        );
+                      }
+                    },
+                    child: Text('Read Book'),
+                  ),
                 ),
-              ),
-              const SizedBox(height: 24),
-              const Text(
-                'Description:',
-                style: TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              const SizedBox(height: 12),
-              Text(
-                book.description,
-                style: const TextStyle(fontSize: 18),
-              ),
-              const SizedBox(height: 24),
-              ElevatedButton(
-                onPressed: () {
-                  Navigator.of(context).pop();
-                },
-                child: const Text('Back'),
-              ),
-              const SizedBox(height: 12),
-              ElevatedButton(
-                onPressed: () {
-                  Navigator.of(context).push(
-                    MaterialPageRoute<PdfViewerPage>(
-                      builder: (_) => PdfViewerPage(book: book),
-                    ),
-                  );
-                },
-                child: const Text('Read the book'),
-              ),
-            ],
-          ),
+              ],
+            ),
+          ],
         ),
       ),
     );
   }
 }
 
-class PdfViewerPage extends StatelessWidget {
-  const PdfViewerPage({super.key, required this.book});
+class ReadingBookFile extends StatelessWidget {
+  final String path, title;
 
-  final Book book;
+  const ReadingBookFile({super.key, required this.path, required this.title});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          'Read: ${book.title}',
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-        ),
+        title: Text(title),
       ),
-      body: SfPdfViewer.network(
-        book.pdfUrl,
-        onDocumentLoadFailed: (PdfDocumentLoadFailedDetails details) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text('PDF gagal dimuat: ${details.description}'),
-            ),
-          );
-        },
-        onDocumentLoaded: (PdfDocumentLoadedDetails details) {
-          // PDF berhasil dimuat
-        },
+      body: PDFView(
+        filePath: path,
+        enableSwipe: true,
+        swipeHorizontal: false,
+        autoSpacing: false,
+        pageFling: false,
       ),
     );
   }
 }
+                      

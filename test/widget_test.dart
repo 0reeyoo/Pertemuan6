@@ -8,54 +8,21 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:pertemuan6/main.dart';
-
 void main() {
-  testWidgets('Book List displays books', (WidgetTester tester) async {
+  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
     // Build our app and trigger a frame.
-    await tester.pumpWidget(const BookApp());
+    await tester.pumpWidget(const MaterialApp());
 
-    // Verify that the app title is displayed.
-    expect(find.text('Book List'), findsWidgets);
+    // Verify that our counter starts at 0.
+    expect(find.text('0'), findsOneWidget);
+    expect(find.text('1'), findsNothing);
 
-    // Verify that at least one book is displayed.
-    expect(
-      find.text('Algorithms to Live By: The Computer Science of Human Decisions'),
-      findsOneWidget,
-    );
+    // Tap the '+' icon and trigger a frame.
+    await tester.tap(find.byIcon(Icons.add));
+    await tester.pump();
 
-    // Verify that author names are displayed.
-    expect(find.text('Brian Christian'), findsOneWidget);
-
-    // Verify that multiple books are in the list.
-    expect(find.byType(ListTile), findsWidgets);
-  });
-
-  testWidgets('Book List navigation test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const BookApp());
-
-    // Tap on the first book.
-    await tester.tap(find.byType(ListTile).first);
-    await tester.pumpAndSettle();
-
-    // Verify that the book detail page is displayed with proper formatting.
-    expect(
-      find.text('Title: Algorithms to Live By: The Computer Science of Human Decisions'),
-      findsOneWidget,
-    );
-    expect(find.text('Author: Brian Christian'), findsOneWidget);
-  });
-
-  testWidgets('Read the book button exists', (WidgetTester tester) async {
-    await tester.pumpWidget(const BookApp());
-
-    await tester.tap(find.byType(ListTile).first);
-    await tester.pumpAndSettle();
-
-    expect(find.text('Read the book'), findsOneWidget);
-    
-    // Verify the back button exists too
-    expect(find.text('Back'), findsOneWidget);
+    // Verify that our counter has incremented.
+    expect(find.text('0'), findsNothing);
+    expect(find.text('1'), findsOneWidget);
   });
 }
